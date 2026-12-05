@@ -1,5 +1,5 @@
 
-def set_disp_size(x:int, y:int):
+def set_disp_size(x, y):
     print("\033[2J\033[H", end="", flush=True)
 
     global disp_x, disp_y, blank_frame, frame_map
@@ -11,7 +11,6 @@ def set_disp_size(x:int, y:int):
 
 
 def new_frame():
-    global frame_map
     frame_map[:] = blank_frame
 
 
@@ -19,7 +18,7 @@ def draw_frame():
     print("\033[H" + "".join(frame_map), end="")
 
 
-def draw_point(x:int, y:int, char:str):
+def draw_point(x, y, char):
     if x < 0 or y < 0:
         return
     if x >= disp_x or y >= disp_y:
@@ -54,12 +53,25 @@ def draw_line(x0, y0, x1, y1, char):
             y0 += sy
 
 
-set_disp_size(80, 22)
+def draw_rectangle(x, y, width, height, char):
+    for row in range(height):
+        for col in range(width):
+            draw_point(col+x, row+y, char)
 
-new_frame()
 
-draw_point(0, 0, "@")
-draw_point(79, 21, "@")
-draw_line(50,10, 20,15, "@")
+def draw_rec_outline(x, y, width, height, char):
+    if width == 0 or height == 0:
+        return
 
-draw_frame()
+    for col in range(width):
+        draw_point(col+x, y, char)
+
+    for row in range(height):
+        draw_point(x, row+y, char)
+
+    for row in range(height):
+        draw_point(width+x-1, row+y, char)
+
+    for col in range(width):
+        draw_point(col+x, height+y-1, char)    
+
