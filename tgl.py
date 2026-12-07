@@ -62,15 +62,11 @@ def draw_rectangle(x, y, width, height, char):
 def draw_rec_outline(x, y, width, height, char):
     for col in range(width):
         draw_point(col+x, y, char)
+        draw_point(col+x, height+y-1, char)    
 
     for row in range(height):
         draw_point(x, row+y, char)
-
-    for row in range(height):
         draw_point(width+x-1, row+y, char)
-
-    for col in range(width):
-        draw_point(col+x, height+y-1, char)    
 
 
 def draw_circ_outline(cx, cy, radius, char):
@@ -98,5 +94,24 @@ def draw_circ_outline(cx, cy, radius, char):
             decision += 2 * (y - x) + 1
 
 
-def draw_circle():
-    pass
+def draw_circle(cx, cy, radius, char):
+    x = radius
+    y = 0
+    decision = 1 - radius
+
+    while x >= y:
+        for i in range(-x, x + 1):
+            draw_point(cx + i, cy + y, char)
+            draw_point(cx + i, cy - y, char)
+
+        for i in range(-y, y + 1):
+            draw_point(cx + i, cy + x, char)
+            draw_point(cx + i, cy - x, char)
+        
+        y += 1
+
+        if decision < 0:
+            decision += 2 * y + 1
+        else:
+            x -= 1
+            decision += 2 * (y - x) + 1
