@@ -1,12 +1,12 @@
 
-def set_disp_size(x, y):
+def init_disp(x, y, char):
     print("\033[2J\033[H", end="", flush=True)
 
     global disp_x, disp_y, blank_frame, frame_map
-    disp_x = x
+    disp_x = 2*x
     disp_y = y
 
-    blank_frame = (" " * disp_x + "\n") * disp_y
+    blank_frame = (char * disp_x + "\n") * disp_y
     frame_map = []
 
 
@@ -21,10 +21,10 @@ def draw_frame():
 def draw_point(x, y, char):
     if x < 0 or y < 0:
         return
-    if x >= disp_x or y >= disp_y:
+    if 2*x >= disp_x or y >= disp_y:
         return
-    i = y * (disp_x + 1) + x
-    frame_map[i] = char
+    i = y * (disp_x + 2) + 2*x
+    frame_map[i-y] = char
 
 
 def draw_line(x0, y0, x1, y1, char):
@@ -60,9 +60,6 @@ def draw_rectangle(x, y, width, height, char):
 
 
 def draw_rec_outline(x, y, width, height, char):
-    if width == 0 or height == 0:
-        return
-
     for col in range(width):
         draw_point(col+x, y, char)
 
@@ -75,3 +72,31 @@ def draw_rec_outline(x, y, width, height, char):
     for col in range(width):
         draw_point(col+x, height+y-1, char)    
 
+
+def draw_circ_outline(cx, cy, radius, char):
+    x = radius
+    y = 0
+    decision = 1 - radius
+
+    while x >= y:
+        draw_point(cx + x, cy + y, char)
+        draw_point(cx - x, cy + y, char)
+        draw_point(cx + x, cy - y, char)
+        draw_point(cx - x, cy - y, char)
+
+        draw_point(cx + y, cy + x, char)
+        draw_point(cx - y, cy + x, char)
+        draw_point(cx + y, cy - x, char)
+        draw_point(cx - y, cy - x, char)
+
+        y += 1
+
+        if decision < 0:
+            decision += 2 * y + 1
+        else:
+            x -= 1
+            decision += 2 * (y - x) + 1
+
+
+def draw_circle():
+    pass

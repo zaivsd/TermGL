@@ -1,17 +1,25 @@
 from tgl import *
 from time import sleep
 
-set_disp_size(80, 22)
+init_disp(40, 20, " ")
 
-i = 0
+r = 0
+s = False
+
 while True:
+
+    if r == 8:
+        s = True
+    elif r == 0:
+        s = False
+
     new_frame()
-
-    draw_rectangle(0, i, 3, 3, "#")
-    draw_rec_outline(i, 0, 3, 3, "@")
-
+    draw_circ_outline(10,10, r, "O")
     draw_frame()
 
-    i += 1
-    
-    sleep(0.5)
+    if s:
+        r -= 1
+    else:
+        r += 1
+
+    sleep(0.1)
