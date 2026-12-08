@@ -1,5 +1,6 @@
+import time
 
-def init_disp(x, y, char):
+def init_display(x, y, char):
     print("\033[2J\033[H", end="", flush=True)
 
     global disp_x, disp_y, blank_frame, frame_map
@@ -16,6 +17,42 @@ def new_frame():
 
 def draw_frame():
     print("\033[H" + "".join(frame_map), end="")
+
+
+def set_target_fps(fps_limit):
+    global frame_time_limit, limit
+    if fps_limit == 0:
+        limit = False
+    else:
+        limit = True
+        frame_time_limit = 1/fps_limit
+
+
+def start_timer():
+    global start
+    start = time.perf_counter()
+
+
+def end_timer():
+    global end, frame_time
+    if limit:
+        control = frame_time_limit - (time.perf_counter() - start)
+        if not control <= 0:
+            time.sleep(control)
+
+    end = time.perf_counter()
+    frame_time = end - start
+
+
+def get_frame_time():
+    try:
+        return frame_time
+    except NameError:
+        return time.perf_counter() - start
+
+
+def get_fps():
+    return "FPS : "+str(1/get_frame_time())
 
 
 def draw_point(x, y, char):
