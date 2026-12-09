@@ -26,6 +26,7 @@ while True:
 
     new_frame()
     draw_circle(20,10, radius, ".")
+    draw_triangle_outline(38,18, 5,16, 2,2, "U")
     draw_frame()
 
     end_timer()
