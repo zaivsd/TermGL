@@ -154,11 +154,45 @@ def draw_circle(cx, cy, radius, char):
             decision += 2 * (y - x) + 1
 
 
-def draw_triangle_outline(x0, y0, x1, y1, x2, y2, char):
-    draw_line(x0, y0, x1, y1, char)
+def draw_triangle_outline(x1, y1, x2, y2, x3, y3, char):
     draw_line(x1, y1, x2, y2, char)
-    draw_line(x2, y2, x0, y0, char)
+    draw_line(x2, y2, x3, y3, char)
+    draw_line(x3, y3, x1, y1, char)
 
 
-def draw_triangle():
-    pass
+def draw_triangle(x1, y1, x2, y2, x3, y3, char):
+    vertices = sorted([(x1, y1), (x2, y2), (x3, y3)],
+                      key=lambda p: p[1])
+
+    x1, y1 = vertices[0]
+    x2, y2 = vertices[1]
+    x3, y3 = vertices[2]
+
+    def edge_x(xa, ya, xb, yb, y):
+        dy = yb - ya
+
+        if dy == 0:
+            return xa
+
+        return xa + (xb - xa) * (y - ya) // dy
+
+    for y in range(y1, y3 + 1):
+        intersections = []
+
+        if y1 <= y <= y2:
+            intersections.append(edge_x(x1, y1, x2, y2, y))
+
+        if y2 <= y <= y3:
+            intersections.append(edge_x(x2, y2, x3, y3, y))
+
+        if y1 <= y <= y3:
+            intersections.append(edge_x(x1, y1, x3, y3, y))
+
+        if len(intersections) < 2:
+            continue
+
+        left = min(intersections)
+        right = max(intersections)
+
+        for x in range(left, right + 1):
+            draw_point(x, y, char)
