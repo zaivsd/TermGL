@@ -3,9 +3,12 @@ import time
 def init_display(x, y, char):
     print("\033[2J\033[H", end="", flush=True)
 
-    global disp_x, disp_y, blank_frame, frame_map
+    global disp_x, disp_y, map_x, map_y, blank_frame, frame_map
     disp_x = 2*x
     disp_y = y
+
+    map_x = x
+    map_y = y
 
     blank_frame = (char * disp_x + "\n") * disp_y
     frame_map = []
@@ -196,3 +199,18 @@ def draw_triangle(x1, y1, x2, y2, x3, y3, char):
 
         for x in range(left, right + 1):
             draw_point(x, y, char)
+
+
+class Vector3():
+    def __init__(self, x, y, z):
+        self.x = x
+        self.y = y
+        self.z = z
+
+
+def project(Vector3_):
+    if Vector3_.z <= 0:
+        return -1, -1
+    x = map_x // 2 + Vector3_.x / Vector3_.z
+    y = map_y // 2 - Vector3_.y / Vector3_.z
+    return int(x), int(y)
