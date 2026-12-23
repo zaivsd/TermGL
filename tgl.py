@@ -208,9 +208,9 @@ class Vector3():
         self.z = z
 
 
-def project(Vector3_):
-    if Vector3_.z <= 0:
-        return -1, -1
-    x = map_x // 2 + Vector3_.x / Vector3_.z
-    y = map_y // 2 - Vector3_.y / Vector3_.z
+def project(Vector3_, focal_lenght):
+    if Vector3_.z == 0:
+        return
+    x = map_x // 2 + focal_lenght * Vector3_.x / Vector3_.z
+    y = map_y // 2 - focal_lenght * Vector3_.y / Vector3_.z
     return int(x), int(y)

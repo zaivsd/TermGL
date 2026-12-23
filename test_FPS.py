@@ -1,7 +1,6 @@
 from tgl import *
 
 init_display(40, 20, " ")
-
 set_target_fps(60)
 
 radius_ = 0.0
@@ -25,8 +24,7 @@ while True:
         radius_ += speed*get_frame_time()
 
     new_frame()
-    draw_triangle(20,7, 30,5, 20,radius**2, "U")
-    # draw_circle(20,10, radius, ".")
+    draw_circle(20,10, radius, "#")
     draw_frame()
 
     end_timer()
