@@ -30,3 +30,4 @@ while True:
     end_timer()
 
     print(get_fps())
+    print("Frame time : " + str(get_frame_time()))

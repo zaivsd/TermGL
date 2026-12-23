@@ -1,11 +1,14 @@
 from tgl import *
 
 init_display(60,30, " ")
+set_target_fps(60)
 
-fl = 10 # focal lenght
-distance = 0
+fl = 10
+
+distance = 2
+speed = 10
 while True:
-    new_frame()
+    start_timer()
 
     point_3d = Vector3(15,-5, distance)
     point_2d = project(point_3d, fl)
@@ -16,20 +19,22 @@ while True:
     point_3d_2 = Vector3(0, 5, distance)
     point_2d_2 = project(point_3d_2, fl)
 
-    if None not in (point_2d, point_2d_1, point_2d_2):
-        draw_triangle(*point_2d, *point_2d_1, *point_2d_2, "@")
-
-    draw_frame()
-    print("Furthest vertex z coordinate : " + str(distance) + " ")
-
     if distance >= 20:
         go_back = True
-    elif distance <= 1:
+    elif distance <= 2:
         go_back = False
 
     if go_back:
-        distance -= 1
+        distance -= speed * get_frame_time()
     else:
-        distance += 1
+        distance += speed * get_frame_time()
 
-    time.sleep(0.1)
+    new_frame()
+    if None not in (point_2d, point_2d_1, point_2d_2):
+        draw_triangle(*point_2d, *point_2d_1, *point_2d_2, "@")
+    draw_frame()
+    
+    end_timer()
+
+    print("Moving vertices z coordinates : " + str(distance) + " ")
+    print(get_fps())

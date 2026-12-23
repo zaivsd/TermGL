@@ -37,11 +37,12 @@ def start_timer():
 
 
 def end_timer():
-    global end, frame_time
+    global frame_time
     if limit:
-        control = frame_time_limit - (time.perf_counter() - start)
-        if not control <= 0:
-            time.sleep(control)
+        real_frame_time = time.perf_counter() - start
+        pause = frame_time_limit - real_frame_time
+        if not pause <= 0:
+            time.sleep(pause)
 
     end = time.perf_counter()
     frame_time = end - start
@@ -209,8 +210,16 @@ class Vector3():
 
 
 def project(Vector3_, focal_lenght):
-    if Vector3_.z == 0:
+    if Vector3_.z <= 0:
         return
+    
     x = map_x // 2 + focal_lenght * Vector3_.x / Vector3_.z
     y = map_y // 2 - focal_lenght * Vector3_.y / Vector3_.z
+
+    margin = 2
+    if x < margin * -map_x or x > (margin + 1) * map_x:
+        return
+    if y < margin * -map_y or y > (margin + 1) * map_y:
+        return
+    
     return int(x), int(y)
