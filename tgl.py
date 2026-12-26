@@ -208,6 +208,9 @@ class Vector3():
         self.x = x
         self.y = y
         self.z = z
+        
+    def copy(self):
+        return Vector3(self.x, self.y, self.z)
 
 
 def project(Vector3_, focal_lenght):
