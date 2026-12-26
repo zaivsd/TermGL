@@ -18,11 +18,11 @@ camera_offset = 15 # without this the vector would rotate on the x axis passing 
 while True:
     start_timer()
 
-    point_traslated = point_3d.copy()
-
     point_3d = rotate_x(point_3d, rotation * get_frame_time())
 
+    point_traslated = point_3d.copy()
     point_traslated.z += camera_offset
+    
     point_2d = project(point_traslated, fl)
 
     new_frame()
