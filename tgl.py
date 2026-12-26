@@ -253,9 +253,9 @@ def rotate_y(Vector3_, angle):
     sin_a = math.sin(angle)
 
     return Vector3(
-        x * cos_a - y * sin_a,
+        x * cos_a + z * sin_a,
         y,
-        z * cos_a + y * sin_a,
+        z * cos_a - x * sin_a
     )
 
 
