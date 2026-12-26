@@ -1,4 +1,5 @@
 import time
+import math
 
 def init_display(x, y, char):
     print("\033[2J\033[H", end="", flush=True)
@@ -223,3 +224,48 @@ def project(Vector3_, focal_lenght):
         return
     
     return int(x), int(y)
+
+
+def rotate_x(Vector3_, angle):
+    x = Vector3_.x
+    y = Vector3_.y
+    z = Vector3_.z
+
+    cos_a = math.cos(angle)
+    sin_a = math.sin(angle)
+
+    return Vector3(
+        x,
+        y * cos_a - z * sin_a,
+        z * cos_a + y * sin_a
+    )
+
+
+def rotate_y(Vector3_, angle):
+    x = Vector3_.x
+    y = Vector3_.y
+    z = Vector3_.z
+
+    cos_a = math.cos(angle)
+    sin_a = math.sin(angle)
+
+    return Vector3(
+        x * cos_a - y * sin_a,
+        y,
+        z * cos_a + y * sin_a,
+    )
+
+
+def rotate_z(Vector3_, angle):
+    x = Vector3_.x
+    y = Vector3_.y
+    z = Vector3_.z
+
+    cos_a = math.cos(angle)
+    sin_a = math.sin(angle)
+
+    return Vector3(
+        x * cos_a - y * sin_a,
+        y * cos_a + x * sin_a,
+        z
+    )
