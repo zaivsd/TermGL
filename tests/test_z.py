@@ -1,6 +1,6 @@
 from tgl import *
 
-init_display(120, 60, " ")
+init_display(50, 50, " ")
 set_target_fps(60)
 
 # see the z_sketch.png
